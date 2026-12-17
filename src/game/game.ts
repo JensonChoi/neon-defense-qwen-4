@@ -6,7 +6,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 import {
   START_CREDITS, REACTOR_MAX_HP, TOTAL_WAVES, PREP_TIME, WAVES, SLOTS, TOWERS,
-  waveBonus, MAP_HALF,
+  waveBonus, MAP_HALF, CREDIT_MULT,
 } from './config';
 import type {
   EnemyTypeId, GameCallbacks, HudState, Phase, Selection, Settings, TowerTypeId, TowerInfo,
@@ -556,7 +556,7 @@ export class Game {
       this.saveBest(true);
       this.cb.onToast('VICTORY — THE CITY STANDS!', 'good');
     } else {
-      const bonus = waveBonus(this.wave);
+      const bonus = Math.floor(waveBonus(this.wave) * CREDIT_MULT);
       this.credits += bonus;
       this.phase = 'prep';
       this.countdown = PREP_TIME;
@@ -631,7 +631,7 @@ export class Game {
   };
 
   private killEnemy(e: Enemy, source?: Tower) {
-    const reward = e.def.reward;
+    const reward = Math.floor(e.def.reward * CREDIT_MULT);
     this.credits += reward;
     this.kills++;
     if (source) source.kills++;

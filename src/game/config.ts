@@ -98,6 +98,8 @@ export const PREP_TIME = 18;         // seconds between waves
 export const SELL_RATIO = 0.7;
 export const WAVE_BONUS_BASE = 40;
 export const WAVE_BONUS_PER = 7;
+/** Global multiplier for credits from killing enemies and clearing waves (playtest buff). */
+export const CREDIT_MULT = 2;
 
 // ---------------------------------------------------------------------------
 // Enemy definitions (base stats; HP scales with wave)
